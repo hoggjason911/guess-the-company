@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guess the company</title>
+<meta name="claude:search" content="A daily guessing game about well-known brands. Three clues appear one by one and you pick the company from four names before a 30 second clock runs out. Five rounds a day, scored out of 500, with a score to copy for friends. Bright flat colours, chunky buttons, confetti and a mystery box character that reacts. Also a brand quiz or daily trivia game.">
+<meta name="description" content="Five famous brands a day. Work out each one from a few clues before the clock runs out.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guess the company">
+<meta property="og:description" content="Five famous brands a day. Work out each one from a few clues before the clock runs out.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='9' width='26' height='21' rx='4' fill='%23ff4f8b'/%3E%3Crect x='1' y='4' width='30' height='8' rx='3' fill='%23ffd02e'/%3E%3Ccircle cx='11' cy='20' r='3' fill='%23fff'/%3E%3Ccircle cx='21' cy='20' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<style>
+/* One flat colour fills the screen and changes each round. Ink text on light colours, white on the deep ones. */
+:root{color-scheme:light;--ink:#24123f;--bg:#ffd02e;--on:var(--ink);--sans:Fredoka,"Arial Rounded MT Bold","Trebuchet MS",sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--on);font:500 18px/1.45 var(--sans);overflow-x:clip;transition:background-color .45s}
+h1,h2,p{margin:0}
+h1{font-size:clamp(23px,2.4vw,32px);font-weight:700;line-height:1}
+h2{font-size:clamp(42px,6.4vw,84px);font-weight:700;line-height:.98;letter-spacing:-.015em;text-wrap:balance}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:4px solid var(--on);outline-offset:4px}
+.in{width:100%;max-width:1060px;margin:0 auto;padding-inline:max(4vw,16px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:clamp(14px,1.8vw,24px)}
+#sound{min-height:44px;padding:6px 16px;font-size:16px;background:none;color:var(--on);border:2.5px solid var(--on);box-shadow:none}
+#sound:hover{background:rgba(255,255,255,.22)}
+main{flex:1}
+button{font:600 21px/1.15 var(--sans);cursor:pointer;min-height:58px;padding:12px 28px;border:0;border-radius:18px;background:var(--c,#fff);color:var(--ink);box-shadow:0 6px 0 var(--d,#cfc6dd);transition:transform .09s,box-shadow .09s,filter .15s}
+button:hover{filter:brightness(1.05)}
+button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--d,#cfc6dd)}
+.go{display:flex;flex-wrap:wrap;gap:16px 14px}
+.hot{--c:#ff4f8b;--d:#b71f57}
+
+#top{display:flex;gap:14px;align-items:center;justify-content:space-between;font-weight:600;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#bars{display:flex;gap:8px}
+#bars i{display:grid;place-items:center;width:46px;height:34px;border-radius:17px;background:rgba(0,0,0,.2);font:600 16px/1 var(--sans);color:#fff}
+#bars i.now{background:#fff;color:var(--ink);animation:beat 1.1s ease-in-out infinite alternate}
+#bars i.good{background:#a5eb5a;color:var(--ink)}#bars i.ok{background:#ffd02e;color:var(--ink)}#bars i.bad{background:#ff8fba;color:var(--ink)}
+@keyframes beat{to{transform:scale(1.1)}}
+
+#intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px 50px;align-items:center;padding-block:clamp(10px,3vw,46px) 34px}
+#intro p{font-size:clamp(19px,1.8vw,23px);margin:20px 0 28px;max-width:25em}
+#intro .hot{font-size:27px;min-height:74px;padding-inline:52px;border-radius:24px}
+#intro .box{width:min(100%,410px);justify-self:center}
+
+/* The mystery box. */
+.box{display:block;overflow:visible}
+.box .lid{transform-origin:22px 74px;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.box .face{transition:transform .25s}
+.box .eye{animation:blink 4.2s infinite;transform-box:fill-box;transform-origin:center}
+.box .smile,.box .frown,.box .hint{display:none}
+.box.idle .hint{display:block;animation:bob 1.5s ease-in-out infinite alternate}
+.box.idle{animation:sway 2.4s ease-in-out infinite alternate;transform-origin:50% 100%}
+.box.idle .oh,.box.wait .oh{display:block}.box .oh{display:none}
+.box.happy .smile{display:block}.box.happy .lid{transform:translateY(-34px) rotate(-24deg)}
+.box.happy{animation:jump .55s cubic-bezier(.3,.7,.4,1) 2}
+.box.sad .frown{display:block}.box.sad{animation:shake .45s}.box.sad .face{transform:translateY(6px)}
+@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes bob{to{transform:translateY(-9px)}}
+@keyframes jump{0%,100%{transform:none}20%{transform:scale(1.08,.88)}55%{transform:translateY(-24px) scale(.95,1.07)}}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+
+#play{padding-top:clamp(14px,1.8vw,24px)}
+#clock{display:flex;gap:14px;align-items:center;font-weight:700;font-size:25px;font-variant-numeric:tabular-nums}
+#clock div{flex:1;height:20px;border-radius:10px;background:rgba(0,0,0,.22);overflow:hidden}
+#clock i{display:block;height:100%;border-radius:10px;background:#fff;transform-origin:0 0}
+#clock i.low{background:#ffd02e}
+#clock span{min-width:2.1em;text-align:right}
+#card{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:8px 26px;align-items:end;margin:clamp(14px,1.6vw,22px) 0 clamp(18px,2vw,26px)}
+#clues{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:8px;margin:0;padding:22px 28px;list-style:none;min-height:204px;border-radius:26px;background:#fff;color:var(--ink)}
+#clues li{font-size:19px;line-height:1.3;color:#6c5f83}
+#clues li:last-child{font-size:clamp(24px,2.9vw,36px);font-weight:600;line-height:1.16;color:var(--ink);text-wrap:balance}
+#clues li.new{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{opacity:0;transform:scale(.86)}}
+#card .box{width:100%;padding-top:24px}
+#pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+#pick button{min-height:86px;font-size:clamp(20px,2.4vw,30px);border-radius:22px;padding:10px 18px;opacity:1}
+#pick button:nth-child(1){--c:#ffd02e;--d:#c98f00}
+#pick button:nth-child(2){--c:#7ad7ff;--d:#1f93c9}
+#pick button:nth-child(3){--c:#a5eb5a;--d:#5da516}
+#pick button:nth-child(4){--c:#ffa14a;--d:#c7630a}
+#pick button:disabled{cursor:default;filter:none}
+#pick button.no,#pick button.off{background:rgba(0,0,0,.2);color:rgba(255,255,255,.75);box-shadow:none;transform:translateY(6px)}
+#pick button.no{text-decoration:line-through;animation:shake .4s}
+#pick button.yes{background:#fff;box-shadow:0 6px 0 #cfc6dd,0 0 0 6px #a5eb5a;animation:win .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes win{40%{transform:scale(1.07)}}
+#told{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:center;min-height:112px;padding-block:22px 10px;font-size:19px}
+#told b{display:block;font-size:29px;font-weight:700;line-height:1.15}
+#told a{font-size:16px}
+
+#end{padding-block:20px 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 56px;align-items:center}
+#end .box{width:170px}
+.big{font-weight:700;font-size:clamp(84px,11vw,140px);line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.big small{font-size:24px;letter-spacing:0;font-weight:600}
+#end p+p{margin:10px 0 24px;font-size:21px}
+#said{margin-top:18px!important;white-space:pre-line;min-height:1.4em}
+#rows{margin:0;padding:0;list-style:none;display:grid;gap:11px}
+#rows li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 14px 13px 22px;border-radius:20px;background:#fff;color:var(--ink);font-weight:600;font-size:21px;animation:pop .4s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i)*90ms)}
+#rows b{min-width:58px;padding:5px 10px;text-align:center;border-radius:14px;font-variant-numeric:tabular-nums}
+#rows .good{background:#a5eb5a}#rows .ok{background:#ffd02e}#rows .bad{background:#ff8fba}
+footer{padding-block:14px 26px;font-size:15px;font-weight:400}
+.bit{position:fixed;z-index:9;width:13px;height:18px;border-radius:3px;pointer-events:none;left:0;top:0}
+@media (max-width:760px){
+  h1{font-size:22px}
+  #intro{grid-template-columns:minmax(0,1fr);gap:8px;text-align:center;justify-items:center}
+  #intro .box{order:-1;width:190px}
+  #intro p{margin:14px 0 22px}
+  #top{font-size:17px;gap:8px}#round{display:none}
+  #bars{flex:1;gap:5px}#bars i{flex:1;width:auto;font-size:15px}
+  #card{grid-template-columns:minmax(0,1fr);gap:0;margin-top:0}
+  #card .box{width:92px;justify-self:end;margin:0 8px -7px 0;padding-top:16px;grid-row:1}
+  #clock{margin:46px 0 -82px;width:calc(100% - 112px)} /* sits beside the box, just above the card */
+  #clues{padding:16px 20px;min-height:212px}
+  #clues li{font-size:17px}
+  #pick{gap:15px 12px}#pick button{min-height:70px;padding:8px 10px}
+  #told{grid-template-columns:minmax(0,1fr);min-height:150px;gap:12px}
+  #told .go button{width:100%}
+  #end{grid-template-columns:minmax(0,1fr);text-align:center}
+  #end .box{margin:0 auto}#end .go{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="in"><h1>Guess the company</h1><button id="sound" aria-pressed="false">Sound off</button></header>
+<main class="in">
+  <div id="top" hidden><span id="round"></span><div id="bars" aria-hidden="true"></div><span id="total"></span></div>
+  <section id="intro">
+    <div>
+      <h2>What’s in the box?</h2>
+      <p>There’s a famous brand hiding inside. Read the clue and pick it from four names. Be quick, because the points run down.</p>
+      <button id="start" class="hot">Play</button>
+    </div>
+    <svg class="box idle" viewBox="0 0 220 230" aria-hidden="true"></svg>
+  </section>
+  <section id="play" hidden>
+    <div id="clock"><div><i></i></div><span></span></div>
+    <div id="card"><ul id="clues" aria-live="polite"></ul><svg class="box wait" id="buddy" viewBox="0 0 220 230" aria-hidden="true"></svg></div>
+    <div id="pick" role="group" aria-label="Which brand is it?"></div>
+    <div id="told" aria-live="polite"></div>
+  </section>
+  <section id="end" hidden></section>
+</main>
+<footer class="in">Five new brands a day, the same for everyone. There are 20 so far, so they come round again every four days. Clues come from each brand’s Wikipedia page. None of the brands has anything to do with this game.</footer>
+<script>
+{
+const D = {"c": [{"name": "Netflix", "names": ["Spotify", "Disney", "Apple", "Netflix"], "clues": ["It used to post DVDs to people’s homes.", "It once said 100 million households were sharing passwords.", "It made Squid Game."], "after": "It has about 325 million paid memberships.", "wiki": "https://en.wikipedia.org/wiki/Netflix"}, {"name": "Woolworths", "names": ["Coles", "Aldi", "Woolworths", "IGA"], "clues": ["Its first shop was a bargain basement in Sydney.", "It stopped handing out free plastic bags in 2018.", "It calls itself The Fresh Food People."], "after": "It’s Australia’s biggest supermarket chain.", "wiki": "https://en.wikipedia.org/wiki/Woolworths_Supermarkets"}, {"name": "Nike", "names": ["Adidas", "Nike", "New Balance", "Puma"], "clues": ["One of its founders made a shoe sole with his wife’s waffle iron.", "It’s named after the Greek goddess of victory.", "Its slogan is Just Do It."], "after": "It started out as Blue Ribbon Sports.", "wiki": "https://en.wikipedia.org/wiki/Nike,_Inc."}, {"name": "Qantas", "names": ["Qantas", "Air New Zealand", "Emirates", "Virgin Australia"], "clues": ["In 2019 it flew from New York to Sydney without stopping.", "Children’s choirs sing in its ads.", "There’s a kangaroo on its planes."], "after": "It was founded in 1920 and is one of the oldest airlines still flying.", "wiki": "https://en.wikipedia.org/wiki/Qantas"}, {"name": "McDonald’s", "names": ["Subway", "McDonald’s", "KFC", "Hungry Jack’s"], "clues": ["Its first mascot was a chef with a burger for a head.", "It has sold a boxed meal for kids since 1979.", "Its sign is a pair of golden arches."], "after": "It has more than 45,000 restaurants in over 100 countries.", "wiki": "https://en.wikipedia.org/wiki/McDonald%27s"}, {"name": "Coca-Cola", "names": ["Coca-Cola", "Schweppes", "Pepsi", "Red Bull"], "clues": ["It was first sold in a pharmacy, for five cents a glass.", "It changed its recipe in 1985, and people complained until the old one came back.", "It put people’s first names on its bottles."], "after": "It was invented in Atlanta in 1886.", "wiki": "https://en.wikipedia.org/wiki/Coca-Cola"}, {"name": "JB Hi-Fi", "names": ["Officeworks", "Kmart", "Harvey Norman", "JB Hi-Fi"], "clues": ["It bought The Good Guys in 2016.", "Its shops are bare bones on purpose.", "Its staff draw the signs and write the reviews by hand."], "after": "It started with one shop in Keilor East, Melbourne, in 1974.", "wiki": "https://en.wikipedia.org/wiki/JB_Hi-Fi"}, {"name": "Nintendo", "names": ["Lego", "Sony", "Nintendo", "Sega"], "clues": ["It started out making playing cards.", "One of its consoles had you wave the remote around to play.", "Its mascot is a plumber called Mario."], "after": "It’s from Kyoto, in Japan, and it dates back to 1889.", "wiki": "https://en.wikipedia.org/wiki/Nintendo"}, {"name": "Uber", "names": ["DoorDash", "Uber", "Didi", "Airbnb"], "clues": ["It began in San Francisco.", "It dropped the word “cab” from its name after taxi companies complained.", "You can get a ride or dinner from it."], "after": "It runs in about 70 countries.", "wiki": "https://en.wikipedia.org/wiki/Uber"}, {"name": "Coles", "names": ["Aldi", "Coles", "IGA", "Woolworths"], "clues": ["Its early shops sold nothing for more than two shillings and sixpence.", "It handed out tiny groceries for people to collect.", "Its ads went “Down, down”."], "after": "It began as a variety store in Collingwood, Melbourne, in 1914.", "wiki": "https://en.wikipedia.org/wiki/Coles_Supermarkets"}, {"name": "Disney", "names": ["Disney", "DreamWorks", "Universal", "Warner Bros"], "clues": ["It bought Marvel in 2009.", "It made Snow White and the Seven Dwarfs in 1937.", "Its mascot is a mouse."], "after": "Walt and Roy Disney started it in 1923.", "wiki": "https://en.wikipedia.org/wiki/The_Walt_Disney_Company"}, {"name": "Toyota", "names": ["Ford", "Hyundai", "Toyota", "Mazda"], "clues": ["The money to start it came from a weaving loom.", "It made cars in Australia until 2017.", "It makes the Corolla and the HiLux."], "after": "It’s the world’s biggest car maker.", "wiki": "https://en.wikipedia.org/wiki/Toyota"}, {"name": "Domino’s", "names": ["Pizza Hut", "Domino’s", "Crust", "Pizza Capers"], "clues": ["It delivered a pizza by drone in New Zealand in 2016.", "Its pizzas used to be free if they took more than 30 minutes.", "The dots on its logo stood for its first three shops."], "after": "It started with one pizza shop in Michigan in 1960.", "wiki": "https://en.wikipedia.org/wiki/Domino%27s"}, {"name": "Telstra", "names": ["Optus", "TPG", "Vodafone", "Telstra"], "clues": ["Its name was put on Melbourne’s Docklands stadium.", "It used to be called Telecom.", "It made its payphones free to use in 2021."], "after": "It’s Australia’s biggest mobile company.", "wiki": "https://en.wikipedia.org/wiki/Telstra"}, {"name": "Starbucks", "names": ["Gloria Jean’s", "Starbucks", "McCafé", "The Coffee Club"], "clues": ["It’s named after a sailor in Moby-Dick.", "It closed most of its Australian shops in 2008.", "Its logo is a green mermaid."], "after": "It started in Seattle in 1971, selling coffee beans.", "wiki": "https://en.wikipedia.org/wiki/Starbucks"}, {"name": "Apple", "names": ["Google", "Samsung", "Microsoft", "Apple"], "clues": ["It was founded on 1 April 1976.", "Its music player sold more than 100 million in six years.", "It makes the iPhone."], "after": "In 2018 it became the first US company worth more than $1 trillion.", "wiki": "https://en.wikipedia.org/wiki/Apple_Inc."}, {"name": "CommBank", "names": ["Westpac", "CommBank", "ANZ", "NAB"], "clues": ["It was once in charge of Australia’s banknotes.", "The Matildas carry its name.", "Kids saved with it at school, as Dollarmites."], "after": "The government set it up in 1911, and it’s now owned by shareholders.", "wiki": "https://en.wikipedia.org/wiki/Commonwealth_Bank"}, {"name": "Spotify", "names": ["SoundCloud", "YouTube", "Spotify", "Audible"], "clues": ["It’s from Sweden.", "It makes you a new playlist every Monday.", "Its Wrapped shows what you played most in the year."], "after": "It has about 777 million users a month.", "wiki": "https://en.wikipedia.org/wiki/Spotify"}, {"name": "Harvey Norman", "names": ["Harvey Norman", "JB Hi-Fi", "The Good Guys", "Ikea"], "clues": ["It’s named after two people.", "Its first shop with this name opened in Auburn, Sydney, in 1982.", "You’d go there for a couch, a bed or a fridge."], "after": "It has shops in eight other countries, from Ireland to Singapore.", "wiki": "https://en.wikipedia.org/wiki/Harvey_Norman"}, {"name": "Flight Centre", "names": ["Flight Centre", "Booking.com", "Webjet", "Expedia"], "clues": ["It started with one shop in Sydney in 1982.", "It opened a shop in Johannesburg in 1994.", "You walk into its shops to book a holiday."], "after": "It started the travel site Aunt Betty in 2016.", "wiki": "https://en.wikipedia.org/wiki/Flight_Centre"}], "address": ""};
+const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"']/g, m => `&#${m.charCodeAt(0)};`);
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches, SECS = 30, STEP = 10, N = 5, sets = D.c.length / N;
+const ROUND = ["#5b2be0", "#1463e6", "#d01c70", "#00796f", "#c93c0a"], SUNNY = "#ffd02e", BITS = ["#ff4f8b", "#ffd02e", "#7ad7ff", "#a5eb5a", "#ffa14a", "#fff"];
+const BOX = `<g class="hint"><text x="110" y="20" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="50" fill="#5b2be0">?</text></g><rect x="24" y="72" width="172" height="146" rx="20" fill="#ff4f8b"/><path d="M24 188h172v10a20 20 0 0 1-20 20H44a20 20 0 0 1-20-20z" fill="#d92d6b"/><g class="lid"><rect x="12" y="44" width="196" height="42" rx="15" fill="#ff8fba"/><rect x="92" y="44" width="36" height="42" fill="#fff"/></g><g class="face"><g class="eye"><circle cx="76" cy="126" r="20" fill="#fff"/><circle cx="80" cy="128" r="10" fill="#24123f"/><circle cx="84" cy="123" r="3.5" fill="#fff"/></g><g class="eye"><circle cx="144" cy="126" r="20" fill="#fff"/><circle cx="148" cy="128" r="10" fill="#24123f"/><circle cx="152" cy="123" r="3.5" fill="#fff"/></g><ellipse class="oh" cx="110" cy="166" rx="9" ry="10" fill="#24123f"/><path class="smile" d="M80 156h60a30 30 0 0 1-60 0z" fill="#24123f"/><path class="frown" d="M88 178q22-24 44 0" fill="none" stroke="#24123f" stroke-width="8" stroke-linecap="round"/></g>`;
+const now = new Date(), dayNo = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(2026, 11, 24)) / 864e5);
+const today = now.toLocaleDateString("en-AU", {day: "numeric", month: "long"}), key = "brands-" + dayNo;
+const setFor = d => ((d % sets) + sets) % sets;
+let set = setFor(dayNo), extra = false, got = [], n = 0, on = false, t0 = 0, wrong = 0, shown = 0, timer = 0, out = [], view = "intro", audio = null, loud = false;
+const Q = () => D.c[set * N + n];
+const sum = () => got.reduce((s, g) => s + g.p, 0);
+const secs = () => Math.min(SECS, (performance.now() - t0) / 1000);
+// 100 at the start, 50 at the last second, less 20 for each wrong pick.
+const worth = () => Math.max(5, Math.round(100 - 50 * secs() / SECS) - 20 * wrong);
+const save = () => { if (!extra) try { localStorage.setItem(key, JSON.stringify(got)); } catch {} };
+const grade = p => p >= 70 ? "good" : p ? "ok" : "bad";
+
+const paint = c => { const s = document.documentElement.style; s.setProperty("--bg", c); s.setProperty("--on", c === SUNNY ? "#24123f" : "#fff"); };
+const mood = m => $("#buddy").setAttribute("class", "box " + m);
+function confetti(count, x, y) {
+  if (calm || !document.body.animate) return;
+  for (let i = 0; i < count; i++) {
+    const b = document.createElement("i"), a = Math.random() * Math.PI * 2, r = 120 + Math.random() * 330, dx = Math.cos(a) * r, dy = Math.sin(a) * r * .8 - 180, turn = Math.random() * 900 - 450;
+    b.className = "bit"; b.style.background = BITS[i % BITS.length]; document.body.append(b);
+    b.animate([{transform: `translate(${x}px,${y}px)`}, {transform: `translate(${x + dx * .8}px,${y + dy}px) rotate(${turn / 2}deg)`, offset: .35, easing: "ease-in"}, {transform: `translate(${x + dx}px,${y + dy + 520}px) rotate(${turn}deg)`, opacity: 0}], {duration: 1300 + Math.random() * 700, easing: "cubic-bezier(.1,.8,.4,1)"}).onfinish = () => b.remove();
+  }
+}
+function burst(el, count) { const r = el.getBoundingClientRect(); confetti(count, r.left + r.width / 2, r.top + r.height / 3); }
+// Short made-up tones, only after the sound button is pressed.
+function beep(...notes) {
+  if (!loud || !audio) return;
+  notes.forEach((f, i) => { const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * .1; o.type = "triangle"; o.frequency.value = f; g.gain.setValueAtTime(.16, t); g.gain.exponentialRampToValueAtTime(.001, t + .22); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .24); });
+}
+
+function top() {
+  $("#top").hidden = view !== "play";
+  $("#round").textContent = `${extra ? "Bonus round, " : ""}${n + 1} of ${N}`;
+  $("#total").textContent = `${sum()} points`;
+  $("#bars").innerHTML = Array.from({length: N}, (_, i) => `<i class="${got[i] ? grade(got[i].p) : i === n ? "now" : ""}">${got[i] ? got[i].p : i + 1}</i>`).join("");
+}
+function show(v) { view = v; for (const s of ["intro", "play", "end"]) $("#" + s).hidden = s !== v; paint(v === "play" ? ROUND[n] : SUNNY); top(); }
+function clues() { $("#clues").innerHTML = Q().clues.slice(0, shown).map((t, i) => `<li class="${i === shown - 1 ? "new" : ""}">${esc(t)}</li>`).join(""); }
+function picks(done) {
+  const c = Q();
+  $("#pick").innerHTML = c.names.map((x, i) => `<button data-i="${i}" class="${done && x === c.name ? "yes" : out.includes(i) ? "no" : done ? "off" : ""}" ${done || out.includes(i) ? "disabled" : ""}>${esc(x)}</button>`).join("");
+}
+function start(i) {
+  n = i; wrong = 0; shown = 1; out = []; on = true; show("play"); mood("wait");
+  $("#clock").style.visibility = ""; $("#told").innerHTML = ""; clues(); picks(); scrollTo(0, 0);
+  t0 = performance.now(); cancelAnimationFrame(timer); tick();
+}
+// Which clue the round is up to. Each wrong pick brings the next one early.
+const stage = s => Math.min(3, 1 + Math.floor(s / STEP) + wrong);
+function tick() {
+  if (!on) return;
+  const s = secs(), k = stage(s);
+  if (k !== shown) { shown = k; clues(); beep(520); }
+  $("#clock i").style.transform = `scaleX(${1 - s / SECS})`;
+  $("#clock i").className = s > SECS - 8 ? "low" : "";
+  $("#clock span").textContent = worth();
+  if (s >= SECS) return finish(0);
+  timer = requestAnimationFrame(tick);
+}
+function finish(p) {
+  if (!on) return;
+  const took = secs(), c = Q(); on = false; cancelAnimationFrame(timer);
+  if (shown < 3) { shown = 3; clues(); }
+  got[n] = {p, w: wrong}; save();
+  $("#clock").style.visibility = "hidden"; picks(true); top(); mood(p ? "happy" : "sad");
+  if (p) { burst($("#buddy"), 30 + Math.round(p / 2)); beep(523, 659, 784, 1047); } else beep(300, 220);
+  const yes = ["Spot on!", "You got it!", "Nailed it!", "That’s the one!", "Too easy!"][n];
+  $("#told").innerHTML = `<div><b>${p ? `${wrong ? "Got there!" : yes} +${p}` : took >= SECS ? "Time’s up!" : "Not this time!"}</b>It was ${esc(c.name)}. ${esc(c.after)} <a href="${c.wiki}" target="_blank" rel="noopener">Read more</a></div><div class="go"><button id="next">${n < N - 1 ? "Next box" : "See your score"}</button></div>`;
+  $("#next").focus({preventScroll: true});
+}
+function guess(i) {
+  const c = Q(), x = c.names[i]; if (!on || !x || out.includes(i)) return;
+  if (x === c.name) return finish(worth());
+  out.push(i); wrong++;
+  if (wrong === 3) return finish(0);
+  picks(); mood("sad"); beep(240); setTimeout(() => { if (on) mood("wait"); }, 700);
+  $("#told").innerHTML = `<div><b>Not ${esc(x)}!</b>${shown < 3 ? "Here’s another clue." : "Have another go."}</div>`;
+}
+function end(fresh) {
+  const s = sum(), right = got.filter(g => g.p).length;
+  show("end");
+  const line = right === N ? "All five! Nothing gets past you." : right >= 3 ? `You opened ${right} of the ${N} boxes.` : right ? `You opened ${right} of the ${N}. Tomorrow’s another day.` : "The boxes won this time.";
+  $("#end").innerHTML = `<div><svg class="box ${right >= 3 ? "happy" : right ? "wait" : "sad"}" viewBox="0 0 220 230" aria-hidden="true">${BOX}</svg><p class="big">${s} <small>out of ${N * 100}</small></p><p>${line}${extra ? " This was a bonus round, so it doesn’t change today’s score." : ""}</p><div class="go">${extra ? `<button id="back" class="hot">Today’s score</button>` : `<button id="copy" class="hot">Copy your score</button>`}<button id="more">Play another five</button></div><p id="said" role="status"></p></div><ul id="rows">${got.map((g, i) => `<li style="--i:${i}"><span>${esc(D.c[set * N + i].name)}</span><b class="${grade(g.p)}">${g.p}</b></li>`).join("")}</ul>`;
+  if (fresh && right >= 3) { burst($("#end .box"), 110); beep(523, 659, 784, 1047, 1319); }
+}
+// The day's score as text: one square for each brand.
+const words = () => `Guess the company, ${today}: ${sum()} out of ${N * 100}\n${got.map(g => ({good: "🟩", ok: "🟨", bad: "🟥"})[grade(g.p)]).join("")}${D.address ? "\n" + D.address : ""}`;
+const load = () => { try { const g = JSON.parse(localStorage.getItem(key)); return Array.isArray(g) ? g.filter(x => x && x.p >= 0 && x.p <= 100).slice(0, N) : []; } catch { return []; } };
+function open(state) {
+  if (state.v !== 3) state = {};
+  extra = !!state.extra; set = extra ? state.set : setFor(dayNo); got = extra ? state.got : load();
+  if (!extra && !got.length && Array.isArray(state.got) && state.day === dayNo) got = state.got;
+  n = Math.min(got.length, N - 1);
+  if (got.length >= N) end(); else { show("intro"); $("#start").textContent = got.length ? `Carry on with box ${n + 1}` : "Play"; }
+}
+for (const b of document.querySelectorAll("svg.box")) b.innerHTML = BOX;
+$("#sound").onclick = () => {
+  loud = !loud; if (loud && !audio && window.AudioContext) audio = new AudioContext();
+  $("#sound").textContent = loud ? "Sound on" : "Sound off"; $("#sound").setAttribute("aria-pressed", loud); beep(659, 880);
+};
+$("#start").onclick = () => start(got.length);
+$("#pick").onclick = e => { const b = e.target.closest("button"); if (b) guess(+b.dataset.i); };
+addEventListener("keydown", e => { if (view === "play" && on && /^[1-4]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) guess(e.key - 1); });
+$("#told").onclick = e => { if (e.target.id === "next") n < N - 1 ? start(n + 1) : end(true); };
+$("#end").onclick = async e => {
+  if (e.target.id === "more") { set = (set + 1) % sets; if (set === setFor(dayNo)) set = (set + 1) % sets; extra = true; got = []; start(0); }
+  if (e.target.id === "back") open({});
+  if (e.target.id === "copy") try { await navigator.clipboard.writeText(words()); $("#said").textContent = "Copied! Paste it to a friend."; } catch { $("#said").textContent = words(); }
+};
+// A new version of the page picks the game up at the same brand.
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => ({v: 3, extra, set, got, day: dayNo}));
+if (hot && hot.ready) hot.ready(d => open(d || {})); else open((hot && hot.data) || {});
+}
+</script>
+</body>
+</html>

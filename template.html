@@ -19,10 +19,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
 <style>
 /* One flat colour fills the screen and changes each round. White text on deep colours. */
-:root{color-scheme:light;--ink:#24123f;--bg:#5b2be0;--on:#fff;--sans:Fredoka,"Arial Rounded MT Bold","Trebuchet MS",sans-serif}
+:root{color-scheme:light;--ink:#24123f;--bg:#5b2be0;--on:#fff;--paw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='22' rx='8' ry='6.5'/%3E%3Cellipse cx='6' cy='14' rx='3' ry='4.2'/%3E%3Cellipse cx='12' cy='7.5' rx='3.2' ry='4.6'/%3E%3Cellipse cx='20' cy='7.5' rx='3.2' ry='4.6'/%3E%3Cellipse cx='26' cy='14' rx='3' ry='4.2'/%3E%3C/svg%3E");--bone:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 20'%3E%3Cpath d='M6 6h28v8H6z'/%3E%3Ccircle cx='6' cy='6' r='5'/%3E%3Ccircle cx='6' cy='14' r='5'/%3E%3Ccircle cx='34' cy='6' r='5'/%3E%3Ccircle cx='34' cy='14' r='5'/%3E%3C/svg%3E");--heart:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 29C-6 14 5 1 16 9c11-8 22 5 0 20z'/%3E%3C/svg%3E");--sans:Fredoka,"Arial Rounded MT Bold","Trebuchet MS",sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--on);font:500 18px/1.45 var(--sans);overflow-x:clip;transition:background-color .45s}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260'%3E%3Cg fill='%23fff' fill-opacity='.07'%3E%3Cg transform='translate(24 30) rotate(-24 16 16) scale(1.5)'%3E%3Cellipse cx='16' cy='22' rx='8' ry='6.5'/%3E%3Cellipse cx='6' cy='14' rx='3' ry='4.2'/%3E%3Cellipse cx='12' cy='7.5' rx='3.2' ry='4.6'/%3E%3Cellipse cx='20' cy='7.5' rx='3.2' ry='4.6'/%3E%3Cellipse cx='26' cy='14' rx='3' ry='4.2'/%3E%3C/g%3E%3Cg transform='translate(150 150) rotate(18 16 16) scale(1.5)'%3E%3Cellipse cx='16' cy='22' rx='8' ry='6.5'/%3E%3Cellipse cx='6' cy='14' rx='3' ry='4.2'/%3E%3Cellipse cx='12' cy='7.5' rx='3.2' ry='4.6'/%3E%3Cellipse cx='20' cy='7.5' rx='3.2' ry='4.6'/%3E%3Cellipse cx='26' cy='14' rx='3' ry='4.2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 50% 0/260px;color:var(--on);font:500 18px/1.45 var(--sans);overflow-x:clip;transition:background-color .45s}
 h1,h2,p{margin:0}
 h1{font-size:clamp(23px,2.4vw,32px);font-weight:700;line-height:1}
 h2{font-size:clamp(42px,6.4vw,84px);font-weight:700;line-height:.98;letter-spacing:-.015em;text-wrap:balance}
@@ -42,6 +42,8 @@ button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--d,#cfc6dd)}
 #top{display:flex;gap:14px;align-items:center;justify-content:space-between;font-weight:600;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
 #bars{display:flex;gap:8px}
 #bars i{display:grid;place-items:center;width:46px;height:34px;border-radius:17px;background:rgba(0,0,0,.2);font:600 16px/1 var(--sans);color:#fff}
+#bars i u{width:20px;height:20px;background:currentColor;-webkit-mask:var(--paw) center/contain no-repeat;mask:var(--paw) center/contain no-repeat;opacity:.75}
+#bars i.now u{opacity:1}
 #bars i.now{background:#fff;color:var(--ink);animation:beat 1.1s ease-in-out infinite alternate}
 #bars i.good{background:#a5eb5a;color:var(--ink)}#bars i.ok{background:#ffc48a;color:var(--ink)}#bars i.bad{background:#ff8fba;color:var(--ink)}
 @keyframes beat{to{transform:scale(1.1)}}
@@ -64,17 +66,27 @@ button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--d,#cfc6dd)}
 
 #play{padding-top:clamp(14px,1.8vw,24px)}
 #clock{display:flex;gap:14px;align-items:center;font-weight:700;font-size:25px;font-variant-numeric:tabular-nums}
-#clock div{flex:1;height:20px;border-radius:10px;background:rgba(0,0,0,.22);overflow:hidden}
-#clock i{display:block;height:100%;border-radius:10px;background:#fff;transform-origin:0 0}
-#clock i.low{background:#ffc48a}
+#clock div{flex:1;height:36px;display:flex;align-items:center;border-radius:18px;background:rgba(0,0,0,.2);padding:0 6px}
+/* A bone that gets shorter as the time goes. */
+#clock i{position:relative;display:block;height:14px;margin:0 9px;background:#fff;color:#fff;width:calc((100% - 18px)*var(--left,1))}
+#clock i::before,#clock i::after{content:"";position:absolute;top:-6px;width:18px;height:26px;background:radial-gradient(circle at 50% 7.5px,currentColor 7px,transparent 7.8px),radial-gradient(circle at 50% 18.5px,currentColor 7px,transparent 7.8px)}
+#clock i::before{left:-11px}#clock i::after{right:-11px}
+#clock i.low{background:#ffc48a;color:#ffc48a}
 #clock span{min-width:2.1em;text-align:right}
 #card{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:8px 26px;align-items:end;margin:clamp(14px,1.6vw,22px) 0 clamp(18px,2vw,26px)}
 #clues{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:8px;margin:0;padding:22px 28px;list-style:none;min-height:204px;border-radius:26px;background:#fff;color:var(--ink)}
+#clues{position:relative}
+#clues::after{content:"";position:absolute;right:-16px;top:50%;border:solid transparent;border-width:14px 0 14px 18px;border-left-color:#fff}
 #clues li{font-size:19px;line-height:1.3;color:#6c5f83}
 #clues li:last-child{font-size:clamp(24px,2.9vw,36px);font-weight:600;line-height:1.16;color:var(--ink);text-wrap:balance}
 #clues li.new{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{from{opacity:0;transform:scale(.86)}}
-#card .dog{width:190px;justify-self:center}
+#pat{position:relative;min-height:0;padding:0;border-radius:40px;background:none;box-shadow:none;width:190px;justify-self:center}
+#pat:active{transform:scale(.95)}
+#pat .dog{width:100%}
+#say{position:absolute;z-index:3;right:0;bottom:calc(100% - 12px);padding:7px 14px;border-radius:16px;background:#fff;color:var(--ink);font-size:17px;white-space:nowrap;opacity:0;pointer-events:none}
+#say.on{animation:say 1.5s ease-out}
+@keyframes say{0%{opacity:0;transform:translateY(12px) scale(.7)}14%,72%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
 #pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
 #pick button{min-height:86px;font-size:clamp(20px,2.4vw,30px);border-radius:22px;padding:10px 18px;opacity:1}
 #pick button:nth-child(1){--c:#ff9ad5;--d:#c74a93}
@@ -101,7 +113,7 @@ button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--d,#cfc6dd)}
 #rows b{min-width:58px;padding:5px 10px;text-align:center;border-radius:14px;font-variant-numeric:tabular-nums}
 #rows .good{background:#a5eb5a}#rows .ok{background:#ffc48a}#rows .bad{background:#ff8fba}
 footer{padding-block:14px 26px;font-size:15px;font-weight:400}
-.bit{position:fixed;z-index:9;width:13px;height:18px;border-radius:3px;pointer-events:none;left:0;top:0}
+.bit{position:fixed;z-index:9;width:26px;height:26px;pointer-events:none;left:0;top:0;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 @media (max-width:760px){
   h1{font-size:22px}
   #intro{grid-template-columns:minmax(0,1fr);gap:8px;text-align:center;justify-items:center}
@@ -110,7 +122,8 @@ footer{padding-block:14px 26px;font-size:15px;font-weight:400}
   #top{font-size:17px;gap:8px}#round{display:none}
   #bars{flex:1;gap:5px}#bars i{flex:1;width:auto;font-size:15px}
   #card{grid-template-columns:minmax(0,1fr);gap:0;margin-top:0}
-  #card .dog{width:102px;justify-self:end;margin:6px 6px -9px 0;grid-row:1}
+  #pat{width:102px;justify-self:end;margin:6px 6px -9px 0;grid-row:1}
+  #say{font-size:15px}#clues::after{display:none}
   #clock{margin:46px 0 -82px;width:calc(100% - 124px)} /* sits beside the dog, just above the card */
   #clues{padding:16px 20px;min-height:212px}
   #clues li{font-size:17px}
@@ -130,14 +143,14 @@ footer{padding-block:14px 26px;font-size:15px;font-weight:400}
   <section id="intro">
     <div>
       <h2>This dog knows the answer.</h2>
-      <p>Dogs can’t talk, though. Read the clue and pick the famous brand from four names. Be quick, because the points run down.</p>
+      <p>She’ll give you a clue, then you pick the famous brand from four names. Be quick, because her treats are running out.</p>
       <button id="start" class="hot">Play</button>
     </div>
     <img class="dog idle" src="{{dog}}" width="{{dogwide}}" height="1000" alt="A black and tan cattle dog looking up with wide eyes">
   </section>
   <section id="play" hidden>
     <div id="clock"><div><i></i></div><span></span></div>
-    <div id="card"><ul id="clues" aria-live="polite"></ul><img class="dog wait" id="buddy" src="{{head}}" width="{{headwide}}" height="560" alt=""></div>
+    <div id="card"><ul id="clues" aria-live="polite"></ul><button id="pat" aria-label="Pat the dog"><img class="dog wait" id="buddy" src="{{head}}" width="{{headwide}}" height="560" alt=""><span id="say" aria-hidden="true"></span></button></div>
     <div id="pick" role="group" aria-label="Which brand is it?"></div>
     <div id="told" aria-live="polite"></div>
   </section>
@@ -164,16 +177,24 @@ const grade = p => p >= 70 ? "good" : p ? "ok" : "bad";
 
 const paint = c => document.documentElement.style.setProperty("--bg", c);
 const mood = m => $("#buddy").className = "dog " + m;
-function confetti(count, x, y) {
+function confetti(count, x, y, shapes = ["bone", "paw"]) {
   if (calm || !document.body.animate) return;
   for (let i = 0; i < count; i++) {
     const b = document.createElement("i"), a = Math.random() * Math.PI * 2, r = 120 + Math.random() * 330, dx = Math.cos(a) * r, dy = Math.sin(a) * r * .8 - 180, turn = Math.random() * 900 - 450;
-    b.className = "bit"; b.style.background = BITS[i % BITS.length]; document.body.append(b);
+    b.className = "bit"; b.style.setProperty("--m", `var(--${shapes[i % shapes.length]})`); b.style.background = shapes[0] === "heart" ? "#ff8fba" : BITS[i % BITS.length]; document.body.append(b);
     b.animate([{transform: `translate(${x}px,${y}px)`}, {transform: `translate(${x + dx * .8}px,${y + dy}px) rotate(${turn / 2}deg)`, offset: .35, easing: "ease-in"}, {transform: `translate(${x + dx}px,${y + dy + 520}px) rotate(${turn}deg)`, opacity: 0}], {duration: 1300 + Math.random() * 700, easing: "cubic-bezier(.1,.8,.4,1)"}).onfinish = () => b.remove();
   }
 }
-function burst(el, count) { const r = el.getBoundingClientRect(); confetti(count, r.left + r.width / 2, r.top + r.height / 3); }
-// Short made-up tones, only after the sound button is pressed.
+function burst(el, count, shapes) { const r = el.getBoundingClientRect(); confetti(count, r.left + r.width / 2, r.top + r.height / 3, shapes); }
+// Barks and whines made from a sliding tone. All sound waits for the sound button.
+function voice(kind, at, from, to, len, size) {
+  const o = audio.createOscillator(), f = audio.createBiquadFilter(), g = audio.createGain(), t = audio.currentTime + at;
+  o.type = kind; o.frequency.setValueAtTime(from, t); o.frequency.exponentialRampToValueAtTime(to, t + len); f.type = "lowpass"; f.frequency.value = 1100;
+  g.gain.setValueAtTime(.001, t); g.gain.exponentialRampToValueAtTime(size, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + len);
+  o.connect(f).connect(g).connect(audio.destination); o.start(t); o.stop(t + len + .02);
+}
+const bark = times => { if (loud && audio) for (let i = 0; i < times; i++) voice("sawtooth", i * .24, 460, 150, .15, .4); };
+const whine = () => { if (loud && audio) voice("triangle", 0, 820, 430, .5, .16); };
 function beep(...notes) {
   if (!loud || !audio) return;
   notes.forEach((f, i) => { const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * .1; o.type = "triangle"; o.frequency.value = f; g.gain.setValueAtTime(.16, t); g.gain.exponentialRampToValueAtTime(.001, t + .22); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .24); });
@@ -182,8 +203,8 @@ function beep(...notes) {
 function top() {
   $("#top").hidden = view !== "play";
   $("#round").textContent = `${extra ? "Bonus round, " : ""}${n + 1} of ${N}`;
-  $("#total").textContent = `${sum()} points`;
-  $("#bars").innerHTML = Array.from({length: N}, (_, i) => `<i class="${got[i] ? grade(got[i].p) : i === n ? "now" : ""}">${got[i] ? got[i].p : i + 1}</i>`).join("");
+  $("#total").textContent = `${sum()} treats`;
+  $("#bars").innerHTML = Array.from({length: N}, (_, i) => `<i class="${got[i] ? grade(got[i].p) : i === n ? "now" : ""}">${got[i] ? got[i].p : "<u></u>"}</i>`).join("");
 }
 function show(v) { view = v; for (const s of ["intro", "play", "end"]) $("#" + s).hidden = s !== v; paint(v === "play" ? ROUND[n] : HOME); top(); }
 function clues() { $("#clues").innerHTML = Q().clues.slice(0, shown).map((t, i) => `<li class="${i === shown - 1 ? "new" : ""}">${esc(t)}</li>`).join(""); }
@@ -202,7 +223,7 @@ function tick() {
   if (!on) return;
   const s = secs(), k = stage(s);
   if (k !== shown) { shown = k; clues(); beep(520); }
-  $("#clock i").style.transform = `scaleX(${1 - s / SECS})`;
+  $("#clock i").style.setProperty("--left", 1 - s / SECS);
   $("#clock i").className = s > SECS - 8 ? "low" : "";
   $("#clock span").textContent = worth();
   if (s >= SECS) return finish(0);
@@ -214,9 +235,9 @@ function finish(p) {
   if (shown < 3) { shown = 3; clues(); }
   got[n] = {p, w: wrong}; save();
   $("#clock").style.visibility = "hidden"; picks(true); top(); mood(p ? "happy" : "sad");
-  if (p) { burst($("#buddy"), 30 + Math.round(p / 2)); beep(523, 659, 784, 1047); } else beep(300, 220);
-  const yes = ["Spot on!", "You got it!", "Nailed it!", "That’s the one!", "Too easy!"][n];
-  $("#told").innerHTML = `<div><b>${p ? `${wrong ? "Got there!" : yes} +${p}` : took >= SECS ? "Time’s up!" : "Not this time!"}</b>It was ${esc(c.name)}. ${esc(c.after)} <a href="${c.wiki}" target="_blank" rel="noopener">Read more</a></div><div class="go"><button id="next">${n < N - 1 ? "Next brand" : "See your score"}</button></div>`;
+  if (p) { burst($("#buddy"), 16 + Math.round(p / 4)); bark(2); } else whine();
+  const yes = ["Good human!", "Sniffed it out!", "Zoomies!", "Belly rub earned!", "Best in show!"][n];
+  $("#told").innerHTML = `<div><b>${p ? `${wrong ? "Found the scent!" : yes} +${p}` : took >= SECS ? "Too slow, she ate it!" : "Ruff luck!"}</b>It was ${esc(c.name)}. ${esc(c.after)} <a href="${c.wiki}" target="_blank" rel="noopener">Read more</a></div><div class="go"><button id="next">${n < N - 1 ? "Next brand" : "See your score"}</button></div>`;
   $("#next").focus({preventScroll: true});
 }
 function guess(i) {
@@ -224,18 +245,18 @@ function guess(i) {
   if (x === c.name) return finish(worth());
   out.push(i); wrong++;
   if (wrong === 3) return finish(0);
-  picks(); mood("sad"); beep(240); setTimeout(() => { if (on) mood("wait"); }, 700);
-  $("#told").innerHTML = `<div><b>Not ${esc(x)}!</b>${shown < 3 ? "Here’s another clue." : "Have another go."}</div>`;
+  picks(); mood("sad"); whine(); setTimeout(() => { if (on) mood("wait"); }, 700);
+  $("#told").innerHTML = `<div><b>${wrong > 1 ? "Still the wrong tree!" : "Wrong tree!"}</b>It’s not ${esc(x)}. ${shown < 3 ? "Here’s another clue." : "Have another go."}</div>`;
 }
 function end(fresh) {
   const s = sum(), right = got.filter(g => g.p).length;
   show("end");
-  const line = right === N ? "All five! Nothing gets past you." : right >= 3 ? `You got ${right} of the ${N}. The dog is impressed.` : right ? `You got ${right} of the ${N}. The dog expected more.` : "The dog won this time.";
-  $("#end").innerHTML = `<div><img class="dog ${right >= 3 ? "happy" : right ? "wait" : "sad"}" src="${$("#buddy").src}" width="{{headwide}}" height="560" alt=""><p class="big">${s} <small>out of ${N * 100}</small></p><p>${line}${extra ? " This was a bonus round, so it doesn’t change today’s score." : ""}</p><div class="go">${extra ? `<button id="back" class="hot">Today’s score</button>` : `<button id="copy" class="hot">Copy your score</button>`}<button id="more">Play another five</button></div><p id="said" role="status"></p></div><ul id="rows">${got.map((g, i) => `<li style="--i:${i}"><span>${esc(D.c[set * N + i].name)}</span><b class="${grade(g.p)}">${g.p}</b></li>`).join("")}</ul>`;
-  if (fresh && right >= 3) { burst($("#end .dog"), 110); beep(523, 659, 784, 1047, 1319); }
+  const line = right === N ? "All five! You’re top dog." : right >= 3 ? `You got ${right} of the ${N}. She’d let you pat her.` : right ? `You got ${right} of the ${N}. She’s not angry, just disappointed.` : "None today. She’s still a good girl.";
+  $("#end").innerHTML = `<div><img class="dog ${right >= 3 ? "happy" : right ? "wait" : "sad"}" src="${$("#buddy").src}" width="{{headwide}}" height="560" alt=""><p class="big">${s} <small>treats out of ${N * 100}</small></p><p>${line}${extra ? " This was a bonus round, so it doesn’t change today’s score." : ""}</p><div class="go">${extra ? `<button id="back" class="hot">Today’s score</button>` : `<button id="copy" class="hot">Copy your score</button>`}<button id="more">Play another five</button></div><p id="said" role="status"></p></div><ul id="rows">${got.map((g, i) => `<li style="--i:${i}"><span>${esc(D.c[set * N + i].name)}</span><b class="${grade(g.p)}">${g.p}</b></li>`).join("")}</ul>`;
+  if (fresh && right >= 3) { burst($("#end .dog"), 56); bark(3); }
 }
-// The day's score as text: one square for each brand.
-const words = () => `Guess the company, ${today}: ${sum()} out of ${N * 100}\n${got.map(g => ({good: "🟩", ok: "🟨", bad: "🟥"})[grade(g.p)]).join("")}${D.address ? "\n" + D.address : ""}`;
+// The day's score as text: a bone, a paw or a poo for each brand.
+const words = () => `Guess the company, ${today}: ${sum()} treats out of ${N * 100}\n${got.map(g => ({good: "🦴", ok: "🐾", bad: "💩"})[grade(g.p)]).join("")}${D.address ? "\n" + D.address : ""}`;
 const load = () => { try { const g = JSON.parse(localStorage.getItem(key)); return Array.isArray(g) ? g.filter(x => x && x.p >= 0 && x.p <= 100).slice(0, N) : []; } catch { return []; } };
 function open(state) {
   if (state.v !== 3) state = {};
@@ -246,11 +267,14 @@ function open(state) {
 }
 $("#sound").onclick = () => {
   loud = !loud; if (loud && !audio && window.AudioContext) audio = new AudioContext();
-  $("#sound").textContent = loud ? "Sound on" : "Sound off"; $("#sound").setAttribute("aria-pressed", loud); beep(659, 880);
+  $("#sound").textContent = loud ? "Sound on" : "Sound off"; $("#sound").setAttribute("aria-pressed", loud); bark(1);
 };
 $("#start").onclick = () => start(got.length);
 $("#pick").onclick = e => { const b = e.target.closest("button"); if (b) guess(+b.dataset.i); };
 addEventListener("keydown", e => { if (view === "play" && on && /^[1-4]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) guess(e.key - 1); });
+const LINES = ["Woof.", "Not telling.", "Treat first.", "Left a bit.", "Clock’s ticking.", "Keep going.", "Nice try."];
+let pats = 0;
+$("#pat").onclick = () => { const s = $("#say"); s.textContent = LINES[pats++ % LINES.length]; s.className = ""; void s.offsetWidth; s.className = "on"; burst($("#buddy"), 6, ["heart"]); bark(1); };
 $("#told").onclick = e => { if (e.target.id === "next") n < N - 1 ? start(n + 1) : end(true); };
 $("#end").onclick = async e => {
   if (e.target.id === "more") { set = (set + 1) % sets; if (set === setFor(dayNo)) set = (set + 1) % sets; extra = true; got = []; start(0); }

@@ -17,7 +17,7 @@ You get a clue and four names. Pick the famous brand before 30 seconds run out. 
 | Everyone gets the same puzzle each day | The page counts the days since 24 December 2026 and uses that number to choose the five brands |
 | A new puzzle at midnight | The date comes from the player's own device, so nothing has to run overnight |
 | One go a day | The day's score is kept in the player's browser |
-| A result to share | The score copies as a row of coloured squares, with no answers in it |
+| A result to share | The score copies as a row of bones, paws and poos, with no answers in it |
 | No server | The whole game is one web page, so it costs nothing to run |
 
 ## What changed along the way
@@ -25,7 +25,7 @@ You get a clue and four names. Pick the famous brand before 30 seconds run out. 
 1. The first version showed a company's share price as a line with no name. It looked interesting, but it didn't help anyone guess.
 2. The second used sharemarket companies and typed answers. It was too hard.
 3. This one uses brands people know, clues about things they've seen or used, and four names to pick from.
-4. The look went from plain black and white, to a yellow page with a box character, to a dog.
+4. The look went from plain black and white, to a yellow page with a box character, to a dog. Then the whole game went dog themed.
 
 ## What it can't do yet
 

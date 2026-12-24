@@ -18,6 +18,6 @@ here = pathlib.Path(__file__).parent; days = len(C) // 5
 data = json.dumps(dict(c=out, address="https://hoggjason911.github.io/guess-the-company/"), ensure_ascii=False).replace("<", "\\u003c")
 def pic(f, kind): return f"data:image/{kind};base64," + base64.b64encode((here / f).read_bytes()).decode()
 page = ((here / "template.html").read_text().replace("{{data}}", data).replace("{{count}}", str(len(C))).replace("{{days}}", {4: "four"}.get(days, str(days))))
-for k, v in dict(dog=pic("dog.webp", "webp"), head=pic("dog-head.webp", "webp"), icon=pic("dog-icon.png", "png"), doghigh="611", headwide="368").items(): page = page.replace("{{" + k + "}}", v)
+for k, v in dict(dog=pic("dog.webp", "webp"), head=pic("dog-head.webp", "webp"), icon=pic("dog-icon.png", "png"), dogwide="654", headwide="541").items(): page = page.replace("{{" + k + "}}", v)
 (here / "index.html").write_text(page)
 print(len(C), "brands,", len(C) * 3, "clues")

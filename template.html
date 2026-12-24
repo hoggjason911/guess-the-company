@@ -10,7 +10,7 @@
 <meta property="og:description" content="Five famous brands a day. Work out each one from a few clues before the clock runs out.">
 <meta property="og:url" content="https://hoggjason911.github.io/guess-the-company/">
 <meta property="og:image" content="https://hoggjason911.github.io/guess-the-company/link-picture.png">
-<meta property="og:image:alt" content="A chihuahua in a red collar beside the words: This dog knows the answer.">
+<meta property="og:image:alt" content="A wide-eyed cattle dog beside the words: Guess the company">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://hoggjason911.github.io/guess-the-company/">
 <link rel="icon" href="{{icon}}">
@@ -49,7 +49,7 @@ button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--d,#cfc6dd)}
 #intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px 50px;align-items:center;padding-block:clamp(10px,3vw,46px) 34px}
 #intro p{font-size:clamp(19px,1.8vw,23px);margin:20px 0 28px;max-width:25em}
 #intro .hot{font-size:27px;min-height:74px;padding-inline:52px;border-radius:24px}
-#intro .dog{width:min(100%,520px);justify-self:center}
+#intro .dog{width:min(100%,390px);justify-self:center}
 
 /* The dog. */
 .dog{display:block;height:auto;transform-origin:50% 90%;user-select:none}
@@ -74,7 +74,7 @@ button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--d,#cfc6dd)}
 #clues li:last-child{font-size:clamp(24px,2.9vw,36px);font-weight:600;line-height:1.16;color:var(--ink);text-wrap:balance}
 #clues li.new{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{from{opacity:0;transform:scale(.86)}}
-#card .dog{width:152px;justify-self:center}
+#card .dog{width:190px;justify-self:center}
 #pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
 #pick button{min-height:86px;font-size:clamp(20px,2.4vw,30px);border-radius:22px;padding:10px 18px;opacity:1}
 #pick button:nth-child(1){--c:#ff9ad5;--d:#c74a93}
@@ -91,7 +91,7 @@ button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--d,#cfc6dd)}
 #told a{font-size:16px}
 
 #end{padding-block:20px 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 56px;align-items:center}
-#end .dog{width:150px;margin-bottom:12px}
+#end .dog{width:180px;margin-bottom:12px}
 .big{font-weight:700;font-size:clamp(84px,11vw,140px);line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .big small{font-size:24px;letter-spacing:0;font-weight:600}
 #end p+p{margin:10px 0 24px;font-size:21px}
@@ -105,13 +105,13 @@ footer{padding-block:14px 26px;font-size:15px;font-weight:400}
 @media (max-width:760px){
   h1{font-size:22px}
   #intro{grid-template-columns:minmax(0,1fr);gap:8px;text-align:center;justify-items:center}
-  #intro .dog{order:-1;width:min(86%,330px)}
+  #intro .dog{order:-1;width:min(50%,184px)}
   #intro p{margin:14px 0 22px}
   #top{font-size:17px;gap:8px}#round{display:none}
   #bars{flex:1;gap:5px}#bars i{flex:1;width:auto;font-size:15px}
   #card{grid-template-columns:minmax(0,1fr);gap:0;margin-top:0}
-  #card .dog{width:74px;justify-self:end;margin:4px 14px -7px 0;grid-row:1}
-  #clock{margin:46px 0 -82px;width:calc(100% - 112px)} /* sits beside the dog, just above the card */
+  #card .dog{width:102px;justify-self:end;margin:6px 6px -9px 0;grid-row:1}
+  #clock{margin:46px 0 -82px;width:calc(100% - 124px)} /* sits beside the dog, just above the card */
   #clues{padding:16px 20px;min-height:212px}
   #clues li{font-size:17px}
   #pick{gap:15px 12px}#pick button{min-height:70px;padding:8px 10px}
@@ -133,7 +133,7 @@ footer{padding-block:14px 26px;font-size:15px;font-weight:400}
       <p>Dogs can’t talk, though. Read the clue and pick the famous brand from four names. Be quick, because the points run down.</p>
       <button id="start" class="hot">Play</button>
     </div>
-    <img class="dog idle" src="{{dog}}" width="900" height="{{doghigh}}" alt="A chihuahua in a red collar, giving you a look">
+    <img class="dog idle" src="{{dog}}" width="{{dogwide}}" height="1000" alt="A black and tan cattle dog looking up with wide eyes">
   </section>
   <section id="play" hidden>
     <div id="clock"><div><i></i></div><span></span></div>
@@ -143,7 +143,7 @@ footer{padding-block:14px 26px;font-size:15px;font-weight:400}
   </section>
   <section id="end" hidden></section>
 </main>
-<footer class="in">Five new brands a day, the same for everyone. There are {{count}} so far, so they come round again every {{days}} days. Clues come from each brand’s Wikipedia page. None of the brands has anything to do with this game. Dog picture: <a href="https://commons.wikimedia.org/wiki/File:Chihuahua_dog_for_a_collage.png" target="_blank" rel="noopener">Bella, by Lui839247</a>, cropped with a white edge added, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.en" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</footer>
+<footer class="in">Five new brands a day, the same for everyone. There are {{count}} so far, so they come round again every {{days}} days. Clues come from each brand’s Wikipedia page. None of the brands has anything to do with this game.</footer>
 <script>
 {
 const D = {{data}};

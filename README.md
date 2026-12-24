@@ -2,9 +2,9 @@
 
 An experiment: how do daily games like Wordle and Krillion work, and can I build one?
 
-You get a clue and four names. Pick the famous brand before 30 seconds run out. There are five brands a day, a score out of 500, and a result to copy for friends.
+You get a clue and four names. Pick the famous brand before 30 seconds run out. The brands come from all over the world. There are five brands a day, a score out of 500, and a result to copy for friends.
 
-![Guess the company, with a wide-eyed cattle dog](link-picture.png)
+![Guess the company, with Tilly, a wide-eyed cattle dog](link-picture.png)
 
 ## Play it
 
@@ -25,16 +25,17 @@ You get a clue and four names. Pick the famous brand before 30 seconds run out. 
 1. The first version showed a company's share price as a line with no name. It looked interesting, but it didn't help anyone guess.
 2. The second used sharemarket companies and typed answers. It was too hard.
 3. This one uses brands people know, clues about things they've seen or used, and four names to pick from.
-4. The look went from plain black and white, to a yellow page with a box character, to a dog. Then the whole game went dog themed.
+4. The look went from plain black and white, to a yellow page with a box character, to a dog. Then the whole game went dog themed, starring my dog Tilly.
+5. It started with 20 brands, some of them only known in Australia. Now it has 100 that people know in most countries.
 
 ## What it can't do yet
 
-- There are 20 brands, so the same five come round every four days.
+- There are 100 brands, so each one comes round again after 20 days.
 - There's no world leaderboard. That would need a small database.
 - It has been tested with simulated rounds, not yet with lots of real players.
 
 ## Add more brands
 
-Add them to `companies.py` in fives, because each five is one day. Then run `python3 build.py`, which rebuilds `index.html`. It stops if a clue contains one of the names, or if a brand is missing clues.
+Add them to `companies.py` in fives, because each day has five. Then run `python3 build.py`, which mixes them into days and rebuilds `index.html`. Adding brands reshuffles the days. It stops if a clue contains one of the names, or if a brand is missing clues.
 
 Clues are written from each brand's Wikipedia page, which the game links to. None of the brands has anything to do with this game. Built with Claude.

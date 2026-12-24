@@ -4,11 +4,11 @@ An experiment: how do daily games like Wordle and Krillion work, and can I build
 
 You get a clue and four names. Pick the famous brand before 30 seconds run out. There are five brands a day, a score out of 500, and a result to copy for friends.
 
-![Guess the company, with a pink mystery box](picture.png)
+![Guess the company, with a chihuahua in a red collar](link-picture.png)
 
 ## Play it
 
-Download `index.html` and open it in a browser. There's nothing to install.
+[Play it in your browser](https://hoggjason911.github.io/guess-the-company/). There's nothing to install.
 
 ## How it copies the daily games
 
@@ -25,6 +25,7 @@ Download `index.html` and open it in a browser. There's nothing to install.
 1. The first version showed a company's share price as a line with no name. It looked interesting, but it didn't help anyone guess.
 2. The second used sharemarket companies and typed answers. It was too hard.
 3. This one uses brands people know, clues about things they've seen or used, and four names to pick from.
+4. The look went from plain black and white, to a yellow page with a box character, to a dog.
 
 ## What it can't do yet
 
@@ -37,3 +38,7 @@ Download `index.html` and open it in a browser. There's nothing to install.
 Add them to `companies.py` in fives, because each five is one day. Then run `python3 build.py`, which rebuilds `index.html`. It stops if a clue contains one of the names, or if a brand is missing clues.
 
 Clues are written from each brand's Wikipedia page, which the game links to. None of the brands has anything to do with this game. Built with Claude.
+
+## The dog
+
+The dog is Bella. The [picture](https://commons.wikimedia.org/wiki/File:Chihuahua_dog_for_a_collage.png) is by Lui839247 on Wikimedia Commons, under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.en). I cropped it and added a white edge, so `dog.webp`, `dog-head.webp`, `dog-icon.png` and `link-picture.png` are shared under the same licence.

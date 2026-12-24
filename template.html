@@ -4,18 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guess the company</title>
-<meta name="claude:search" content="A daily guessing game about well-known brands. Three clues appear one by one and you pick the company from four names before a 30 second clock runs out. Five rounds a day, scored out of 500, with a score to copy for friends. Bright flat colours, chunky buttons, confetti and a mystery box character that reacts. Also a brand quiz or daily trivia game.">
 <meta name="description" content="Five famous brands a day. Work out each one from a few clues before the clock runs out.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Guess the company">
 <meta property="og:description" content="Five famous brands a day. Work out each one from a few clues before the clock runs out.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='9' width='26' height='21' rx='4' fill='%23ff4f8b'/%3E%3Crect x='1' y='4' width='30' height='8' rx='3' fill='%23ffd02e'/%3E%3Ccircle cx='11' cy='20' r='3' fill='%23fff'/%3E%3Ccircle cx='21' cy='20' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://hoggjason911.github.io/guess-the-company/">
+<meta property="og:image" content="https://hoggjason911.github.io/guess-the-company/link-picture.png">
+<meta property="og:image:alt" content="A chihuahua in a red collar beside the words: This dog knows the answer.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://hoggjason911.github.io/guess-the-company/">
+<link rel="icon" href="{{icon}}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
 <style>
-/* One flat colour fills the screen and changes each round. Ink text on light colours, white on the deep ones. */
-:root{color-scheme:light;--ink:#24123f;--bg:#ffd02e;--on:var(--ink);--sans:Fredoka,"Arial Rounded MT Bold","Trebuchet MS",sans-serif}
+/* One flat colour fills the screen and changes each round. White text on deep colours. */
+:root{color-scheme:light;--ink:#24123f;--bg:#5b2be0;--on:#fff;--sans:Fredoka,"Arial Rounded MT Bold","Trebuchet MS",sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--on);font:500 18px/1.45 var(--sans);overflow-x:clip;transition:background-color .45s}
@@ -39,29 +43,22 @@ button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--d,#cfc6dd)}
 #bars{display:flex;gap:8px}
 #bars i{display:grid;place-items:center;width:46px;height:34px;border-radius:17px;background:rgba(0,0,0,.2);font:600 16px/1 var(--sans);color:#fff}
 #bars i.now{background:#fff;color:var(--ink);animation:beat 1.1s ease-in-out infinite alternate}
-#bars i.good{background:#a5eb5a;color:var(--ink)}#bars i.ok{background:#ffd02e;color:var(--ink)}#bars i.bad{background:#ff8fba;color:var(--ink)}
+#bars i.good{background:#a5eb5a;color:var(--ink)}#bars i.ok{background:#ffc48a;color:var(--ink)}#bars i.bad{background:#ff8fba;color:var(--ink)}
 @keyframes beat{to{transform:scale(1.1)}}
 
 #intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px 50px;align-items:center;padding-block:clamp(10px,3vw,46px) 34px}
 #intro p{font-size:clamp(19px,1.8vw,23px);margin:20px 0 28px;max-width:25em}
 #intro .hot{font-size:27px;min-height:74px;padding-inline:52px;border-radius:24px}
-#intro .box{width:min(100%,410px);justify-self:center}
+#intro .dog{width:min(100%,520px);justify-self:center}
 
-/* The mystery box. */
-.box{display:block;overflow:visible}
-.box .lid{transform-origin:22px 74px;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
-.box .face{transition:transform .25s}
-.box .eye{animation:blink 4.2s infinite;transform-box:fill-box;transform-origin:center}
-.box .smile,.box .frown,.box .hint{display:none}
-.box.idle .hint{display:block;animation:bob 1.5s ease-in-out infinite alternate}
-.box.idle{animation:sway 2.4s ease-in-out infinite alternate;transform-origin:50% 100%}
-.box.idle .oh,.box.wait .oh{display:block}.box .oh{display:none}
-.box.happy .smile{display:block}.box.happy .lid{transform:translateY(-34px) rotate(-24deg)}
-.box.happy{animation:jump .55s cubic-bezier(.3,.7,.4,1) 2}
-.box.sad .frown{display:block}.box.sad{animation:shake .45s}.box.sad .face{transform:translateY(6px)}
-@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+/* The dog. */
+.dog{display:block;height:auto;transform-origin:50% 90%;user-select:none}
+.dog.idle{animation:sway 2.4s ease-in-out infinite alternate}
+.dog.wait{animation:tilt 5s ease-in-out infinite}
+.dog.happy{animation:jump .55s cubic-bezier(.3,.7,.4,1) 3}
+.dog.sad{animation:shake .45s;transform:rotate(-16deg) translateY(8px) scale(.94)}
+@keyframes tilt{0%,38%,100%{transform:none}46%,84%{transform:rotate(-13deg)}}
 @keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
-@keyframes bob{to{transform:translateY(-9px)}}
 @keyframes jump{0%,100%{transform:none}20%{transform:scale(1.08,.88)}55%{transform:translateY(-24px) scale(.95,1.07)}}
 @keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
 
@@ -69,7 +66,7 @@ button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--d,#cfc6dd)}
 #clock{display:flex;gap:14px;align-items:center;font-weight:700;font-size:25px;font-variant-numeric:tabular-nums}
 #clock div{flex:1;height:20px;border-radius:10px;background:rgba(0,0,0,.22);overflow:hidden}
 #clock i{display:block;height:100%;border-radius:10px;background:#fff;transform-origin:0 0}
-#clock i.low{background:#ffd02e}
+#clock i.low{background:#ffc48a}
 #clock span{min-width:2.1em;text-align:right}
 #card{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:8px 26px;align-items:end;margin:clamp(14px,1.6vw,22px) 0 clamp(18px,2vw,26px)}
 #clues{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:8px;margin:0;padding:22px 28px;list-style:none;min-height:204px;border-radius:26px;background:#fff;color:var(--ink)}
@@ -77,10 +74,10 @@ button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--d,#cfc6dd)}
 #clues li:last-child{font-size:clamp(24px,2.9vw,36px);font-weight:600;line-height:1.16;color:var(--ink);text-wrap:balance}
 #clues li.new{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{from{opacity:0;transform:scale(.86)}}
-#card .box{width:100%;padding-top:24px}
+#card .dog{width:152px;justify-self:center}
 #pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
 #pick button{min-height:86px;font-size:clamp(20px,2.4vw,30px);border-radius:22px;padding:10px 18px;opacity:1}
-#pick button:nth-child(1){--c:#ffd02e;--d:#c98f00}
+#pick button:nth-child(1){--c:#ff9ad5;--d:#c74a93}
 #pick button:nth-child(2){--c:#7ad7ff;--d:#1f93c9}
 #pick button:nth-child(3){--c:#a5eb5a;--d:#5da516}
 #pick button:nth-child(4){--c:#ffa14a;--d:#c7630a}
@@ -94,7 +91,7 @@ button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--d,#cfc6dd)}
 #told a{font-size:16px}
 
 #end{padding-block:20px 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 56px;align-items:center}
-#end .box{width:170px}
+#end .dog{width:150px;margin-bottom:12px}
 .big{font-weight:700;font-size:clamp(84px,11vw,140px);line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .big small{font-size:24px;letter-spacing:0;font-weight:600}
 #end p+p{margin:10px 0 24px;font-size:21px}
@@ -102,26 +99,26 @@ button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--d,#cfc6dd)}
 #rows{margin:0;padding:0;list-style:none;display:grid;gap:11px}
 #rows li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 14px 13px 22px;border-radius:20px;background:#fff;color:var(--ink);font-weight:600;font-size:21px;animation:pop .4s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i)*90ms)}
 #rows b{min-width:58px;padding:5px 10px;text-align:center;border-radius:14px;font-variant-numeric:tabular-nums}
-#rows .good{background:#a5eb5a}#rows .ok{background:#ffd02e}#rows .bad{background:#ff8fba}
+#rows .good{background:#a5eb5a}#rows .ok{background:#ffc48a}#rows .bad{background:#ff8fba}
 footer{padding-block:14px 26px;font-size:15px;font-weight:400}
 .bit{position:fixed;z-index:9;width:13px;height:18px;border-radius:3px;pointer-events:none;left:0;top:0}
 @media (max-width:760px){
   h1{font-size:22px}
   #intro{grid-template-columns:minmax(0,1fr);gap:8px;text-align:center;justify-items:center}
-  #intro .box{order:-1;width:190px}
+  #intro .dog{order:-1;width:min(86%,330px)}
   #intro p{margin:14px 0 22px}
   #top{font-size:17px;gap:8px}#round{display:none}
   #bars{flex:1;gap:5px}#bars i{flex:1;width:auto;font-size:15px}
   #card{grid-template-columns:minmax(0,1fr);gap:0;margin-top:0}
-  #card .box{width:92px;justify-self:end;margin:0 8px -7px 0;padding-top:16px;grid-row:1}
-  #clock{margin:46px 0 -82px;width:calc(100% - 112px)} /* sits beside the box, just above the card */
+  #card .dog{width:74px;justify-self:end;margin:4px 14px -7px 0;grid-row:1}
+  #clock{margin:46px 0 -82px;width:calc(100% - 112px)} /* sits beside the dog, just above the card */
   #clues{padding:16px 20px;min-height:212px}
   #clues li{font-size:17px}
   #pick{gap:15px 12px}#pick button{min-height:70px;padding:8px 10px}
   #told{grid-template-columns:minmax(0,1fr);min-height:150px;gap:12px}
   #told .go button{width:100%}
   #end{grid-template-columns:minmax(0,1fr);text-align:center}
-  #end .box{margin:0 auto}#end .go{justify-content:center}
+  #end .dog{margin:0 auto 12px}#end .go{justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -132,28 +129,27 @@ footer{padding-block:14px 26px;font-size:15px;font-weight:400}
   <div id="top" hidden><span id="round"></span><div id="bars" aria-hidden="true"></div><span id="total"></span></div>
   <section id="intro">
     <div>
-      <h2>What’s in the box?</h2>
-      <p>There’s a famous brand hiding inside. Read the clue and pick it from four names. Be quick, because the points run down.</p>
+      <h2>This dog knows the answer.</h2>
+      <p>Dogs can’t talk, though. Read the clue and pick the famous brand from four names. Be quick, because the points run down.</p>
       <button id="start" class="hot">Play</button>
     </div>
-    <svg class="box idle" viewBox="0 0 220 230" aria-hidden="true"></svg>
+    <img class="dog idle" src="{{dog}}" width="900" height="{{doghigh}}" alt="A chihuahua in a red collar, giving you a look">
   </section>
   <section id="play" hidden>
     <div id="clock"><div><i></i></div><span></span></div>
-    <div id="card"><ul id="clues" aria-live="polite"></ul><svg class="box wait" id="buddy" viewBox="0 0 220 230" aria-hidden="true"></svg></div>
+    <div id="card"><ul id="clues" aria-live="polite"></ul><img class="dog wait" id="buddy" src="{{head}}" width="{{headwide}}" height="560" alt=""></div>
     <div id="pick" role="group" aria-label="Which brand is it?"></div>
     <div id="told" aria-live="polite"></div>
   </section>
   <section id="end" hidden></section>
 </main>
-<footer class="in">Five new brands a day, the same for everyone. There are {{count}} so far, so they come round again every {{days}} days. Clues come from each brand’s Wikipedia page. None of the brands has anything to do with this game.</footer>
+<footer class="in">Five new brands a day, the same for everyone. There are {{count}} so far, so they come round again every {{days}} days. Clues come from each brand’s Wikipedia page. None of the brands has anything to do with this game. Dog picture: <a href="https://commons.wikimedia.org/wiki/File:Chihuahua_dog_for_a_collage.png" target="_blank" rel="noopener">Bella, by Lui839247</a>, cropped with a white edge added, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.en" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</footer>
 <script>
 {
 const D = {{data}};
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"']/g, m => `&#${m.charCodeAt(0)};`);
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches, SECS = 30, STEP = 10, N = 5, sets = D.c.length / N;
-const ROUND = ["#5b2be0", "#1463e6", "#d01c70", "#00796f", "#c93c0a"], SUNNY = "#ffd02e", BITS = ["#ff4f8b", "#ffd02e", "#7ad7ff", "#a5eb5a", "#ffa14a", "#fff"];
-const BOX = `<g class="hint"><text x="110" y="20" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="50" fill="#5b2be0">?</text></g><rect x="24" y="72" width="172" height="146" rx="20" fill="#ff4f8b"/><path d="M24 188h172v10a20 20 0 0 1-20 20H44a20 20 0 0 1-20-20z" fill="#d92d6b"/><g class="lid"><rect x="12" y="44" width="196" height="42" rx="15" fill="#ff8fba"/><rect x="92" y="44" width="36" height="42" fill="#fff"/></g><g class="face"><g class="eye"><circle cx="76" cy="126" r="20" fill="#fff"/><circle cx="80" cy="128" r="10" fill="#24123f"/><circle cx="84" cy="123" r="3.5" fill="#fff"/></g><g class="eye"><circle cx="144" cy="126" r="20" fill="#fff"/><circle cx="148" cy="128" r="10" fill="#24123f"/><circle cx="152" cy="123" r="3.5" fill="#fff"/></g><ellipse class="oh" cx="110" cy="166" rx="9" ry="10" fill="#24123f"/><path class="smile" d="M80 156h60a30 30 0 0 1-60 0z" fill="#24123f"/><path class="frown" d="M88 178q22-24 44 0" fill="none" stroke="#24123f" stroke-width="8" stroke-linecap="round"/></g>`;
+const ROUND = ["#1463e6", "#d01c70", "#00796f", "#c93c0a", "#2b7a12"], HOME = "#5b2be0", BITS = ["#ff4f8b", "#ffc48a", "#7ad7ff", "#a5eb5a", "#ffa14a", "#fff"];
 const now = new Date(), dayNo = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(2026, 11, 24)) / 864e5);
 const today = now.toLocaleDateString("en-AU", {day: "numeric", month: "long"}), key = "brands-" + dayNo;
 const setFor = d => ((d % sets) + sets) % sets;
@@ -166,8 +162,8 @@ const worth = () => Math.max(5, Math.round(100 - 50 * secs() / SECS) - 20 * wron
 const save = () => { if (!extra) try { localStorage.setItem(key, JSON.stringify(got)); } catch {} };
 const grade = p => p >= 70 ? "good" : p ? "ok" : "bad";
 
-const paint = c => { const s = document.documentElement.style; s.setProperty("--bg", c); s.setProperty("--on", c === SUNNY ? "#24123f" : "#fff"); };
-const mood = m => $("#buddy").setAttribute("class", "box " + m);
+const paint = c => document.documentElement.style.setProperty("--bg", c);
+const mood = m => $("#buddy").className = "dog " + m;
 function confetti(count, x, y) {
   if (calm || !document.body.animate) return;
   for (let i = 0; i < count; i++) {
@@ -189,7 +185,7 @@ function top() {
   $("#total").textContent = `${sum()} points`;
   $("#bars").innerHTML = Array.from({length: N}, (_, i) => `<i class="${got[i] ? grade(got[i].p) : i === n ? "now" : ""}">${got[i] ? got[i].p : i + 1}</i>`).join("");
 }
-function show(v) { view = v; for (const s of ["intro", "play", "end"]) $("#" + s).hidden = s !== v; paint(v === "play" ? ROUND[n] : SUNNY); top(); }
+function show(v) { view = v; for (const s of ["intro", "play", "end"]) $("#" + s).hidden = s !== v; paint(v === "play" ? ROUND[n] : HOME); top(); }
 function clues() { $("#clues").innerHTML = Q().clues.slice(0, shown).map((t, i) => `<li class="${i === shown - 1 ? "new" : ""}">${esc(t)}</li>`).join(""); }
 function picks(done) {
   const c = Q();
@@ -220,7 +216,7 @@ function finish(p) {
   $("#clock").style.visibility = "hidden"; picks(true); top(); mood(p ? "happy" : "sad");
   if (p) { burst($("#buddy"), 30 + Math.round(p / 2)); beep(523, 659, 784, 1047); } else beep(300, 220);
   const yes = ["Spot on!", "You got it!", "Nailed it!", "That’s the one!", "Too easy!"][n];
-  $("#told").innerHTML = `<div><b>${p ? `${wrong ? "Got there!" : yes} +${p}` : took >= SECS ? "Time’s up!" : "Not this time!"}</b>It was ${esc(c.name)}. ${esc(c.after)} <a href="${c.wiki}" target="_blank" rel="noopener">Read more</a></div><div class="go"><button id="next">${n < N - 1 ? "Next box" : "See your score"}</button></div>`;
+  $("#told").innerHTML = `<div><b>${p ? `${wrong ? "Got there!" : yes} +${p}` : took >= SECS ? "Time’s up!" : "Not this time!"}</b>It was ${esc(c.name)}. ${esc(c.after)} <a href="${c.wiki}" target="_blank" rel="noopener">Read more</a></div><div class="go"><button id="next">${n < N - 1 ? "Next brand" : "See your score"}</button></div>`;
   $("#next").focus({preventScroll: true});
 }
 function guess(i) {
@@ -234,9 +230,9 @@ function guess(i) {
 function end(fresh) {
   const s = sum(), right = got.filter(g => g.p).length;
   show("end");
-  const line = right === N ? "All five! Nothing gets past you." : right >= 3 ? `You opened ${right} of the ${N} boxes.` : right ? `You opened ${right} of the ${N}. Tomorrow’s another day.` : "The boxes won this time.";
-  $("#end").innerHTML = `<div><svg class="box ${right >= 3 ? "happy" : right ? "wait" : "sad"}" viewBox="0 0 220 230" aria-hidden="true">${BOX}</svg><p class="big">${s} <small>out of ${N * 100}</small></p><p>${line}${extra ? " This was a bonus round, so it doesn’t change today’s score." : ""}</p><div class="go">${extra ? `<button id="back" class="hot">Today’s score</button>` : `<button id="copy" class="hot">Copy your score</button>`}<button id="more">Play another five</button></div><p id="said" role="status"></p></div><ul id="rows">${got.map((g, i) => `<li style="--i:${i}"><span>${esc(D.c[set * N + i].name)}</span><b class="${grade(g.p)}">${g.p}</b></li>`).join("")}</ul>`;
-  if (fresh && right >= 3) { burst($("#end .box"), 110); beep(523, 659, 784, 1047, 1319); }
+  const line = right === N ? "All five! Nothing gets past you." : right >= 3 ? `You got ${right} of the ${N}. The dog is impressed.` : right ? `You got ${right} of the ${N}. The dog expected more.` : "The dog won this time.";
+  $("#end").innerHTML = `<div><img class="dog ${right >= 3 ? "happy" : right ? "wait" : "sad"}" src="${$("#buddy").src}" width="{{headwide}}" height="560" alt=""><p class="big">${s} <small>out of ${N * 100}</small></p><p>${line}${extra ? " This was a bonus round, so it doesn’t change today’s score." : ""}</p><div class="go">${extra ? `<button id="back" class="hot">Today’s score</button>` : `<button id="copy" class="hot">Copy your score</button>`}<button id="more">Play another five</button></div><p id="said" role="status"></p></div><ul id="rows">${got.map((g, i) => `<li style="--i:${i}"><span>${esc(D.c[set * N + i].name)}</span><b class="${grade(g.p)}">${g.p}</b></li>`).join("")}</ul>`;
+  if (fresh && right >= 3) { burst($("#end .dog"), 110); beep(523, 659, 784, 1047, 1319); }
 }
 // The day's score as text: one square for each brand.
 const words = () => `Guess the company, ${today}: ${sum()} out of ${N * 100}\n${got.map(g => ({good: "🟩", ok: "🟨", bad: "🟥"})[grade(g.p)]).join("")}${D.address ? "\n" + D.address : ""}`;
@@ -246,9 +242,8 @@ function open(state) {
   extra = !!state.extra; set = extra ? state.set : setFor(dayNo); got = extra ? state.got : load();
   if (!extra && !got.length && Array.isArray(state.got) && state.day === dayNo) got = state.got;
   n = Math.min(got.length, N - 1);
-  if (got.length >= N) end(); else { show("intro"); $("#start").textContent = got.length ? `Carry on with box ${n + 1}` : "Play"; }
+  if (got.length >= N) end(); else { show("intro"); $("#start").textContent = got.length ? `Carry on with brand ${n + 1}` : "Play"; }
 }
-for (const b of document.querySelectorAll("svg.box")) b.innerHTML = BOX;
 $("#sound").onclick = () => {
   loud = !loud; if (loud && !audio && window.AudioContext) audio = new AudioContext();
   $("#sound").textContent = loud ? "Sound on" : "Sound off"; $("#sound").setAttribute("aria-pressed", loud); beep(659, 880);
@@ -262,10 +257,7 @@ $("#end").onclick = async e => {
   if (e.target.id === "back") open({});
   if (e.target.id === "copy") try { await navigator.clipboard.writeText(words()); $("#said").textContent = "Copied! Paste it to a friend."; } catch { $("#said").textContent = words(); }
 };
-// A new version of the page picks the game up at the same brand.
-const hot = window.claude && window.claude.hot;
-if (hot && hot.snapshot) hot.snapshot(() => ({v: 3, extra, set, got, day: dayNo}));
-if (hot && hot.ready) hot.ready(d => open(d || {})); else open((hot && hot.data) || {});
+open({});
 }
 </script>
 </body>
